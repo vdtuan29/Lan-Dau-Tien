@@ -3,6 +3,7 @@ const scriptProp = PropertiesService.getScriptProperties();
 // Chú ý: file này dùng chung cho tất cả mọi tài khoản. Chỉ cần đổi sheetName Trang tính sang trang tính hoặc bất kỳ. File này là dán vào apps script 
 function initialSetup () {
   // Đã điền sẵn ID file Google Sheets của bạn vào dòng dưới đây:
+// Phần ID này có thể thay đổi theo từng tài khoản 
   const activeSpreadsheet = SpreadsheetApp.openById('1HvAKr7ifcgx8G8dbbmFoJ3mZrj4u-mb7qRJF2Uegk_k');
   scriptProp.setProperty('key', activeSpreadsheet.getId());
 }
