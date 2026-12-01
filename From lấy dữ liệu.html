@@ -1,0 +1,24 @@
+<form id="my-form">
+  <input type="text" name="Name" placeholder="Họ và tên" required>
+  <input type="tel" name="Phone" placeholder="Số điện thoại" required>
+  <textarea name="Message" placeholder="Lời nhắn"></textarea>
+  
+  <button type="submit">Đăng ký</button>
+</form>
+
+<script>
+  const form = document.getElementById('my-form');
+  // Dán link có dạng https://google.com vào dòng dưới
+  const scriptURL = 'DAN_LINK_WEB_APP_CO_DUOI_EXEC_VAO_DAY';
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert('Đăng ký thành công! Chúng tôi sẽ liên hệ sớm.');
+        form.reset();
+      })
+      .catch(error => alert('Có lỗi xảy ra, vui lòng thử lại!'));
+  });
+</script>
