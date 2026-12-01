@@ -35,6 +35,41 @@
                 <p class="vi">Vết thương là nơi ánh sáng sẽ bước vào tâm hồn bạn.</p>
                 <p class="loiBinh">*Tổn thương không phải là dấu chấm hết, mà là vết nứt để chúng ta nhận ra sức mạnh và sự thấu cảm bên trong mình. Hãy ôm lấy những nỗi đau, vì đó là khởi đầu của hành trình thức tỉnh</p>
             </div>
+<!-- 1. PHẦN GIAO DIỆN FORM -->
+<form id="my-form">
+  <input type="text" name="Name" placeholder="Họ và tên" required>
+  <input type="tel" name="Phone" placeholder="Số điện thoại" required>
+  <textarea name="Message" placeholder="Lời nhắn"></textarea>
+  
+  <button type="submit" id="btn-submit">Đăng ký ngay</button>
+</form>
+
+<!-- 2. PHẦN CODE XỬ LÝ GỬI DỮ LIỆU -->
+<script>
+  const form = document.getElementById('my-form');
+  const btn = document.getElementById('btn-submit');
+  const scriptURL = 'https://docs.google.com/spreadsheets/d/1HvAKr7ifcgx8G8dbbmFoJ3mZrj4u-mb7qRJF2Uegk_k/edit?usp=drivesdk';
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.innerText = 'Đang gửi...';
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      .then(response => {
+        alert('Đăng ký thành công! Chúng tôi sẽ liên hệ sớm.');
+        form.reset();
+        btn.disabled = false;
+        btn.innerText = 'Đăng ký ngay';
+      })
+      .catch(error => {
+        alert('Có lỗi xảy ra, vui lòng thử lại!');
+        btn.disabled = false;
+        btn.innerText = 'Đăng ký ngay';
+      });
+  });
+</script>
+
             <div class="danhNgon">
                 <p class="en">"No mud, no lotus."-Thich Nhat Hanh</p>
                 <p class="vi">Không có bùn, không có sen.</p>
