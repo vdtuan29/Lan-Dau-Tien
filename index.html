@@ -84,6 +84,79 @@
                 <p class="loiBinh">*Giữa thế giới ồn ào và đầy áp lực, câu trả lời cho mọi vết thương luôn nằm trong sự tĩnh lặng của chính bạn. Hãy cho phép tâm trí được nghỉ ngơi để lắng nghe tiếng nói dẫn đường từ trực giác sâu thẳm.</p>
             </div>
             <div class="danhNgon">Quảng cáo</div>
+<form id="my-form">
+  <input type="text" name="Name" placeholder="Họ và tên" required>
+  <input type="tel" name="Phone" placeholder="Số điện thoại" required>
+  <textarea name="Message" placeholder="Lời nhắn"></textarea>
+  
+  <button type="submit">Đăng ký</button>
+</form>
+<form id="my-form">
+  <input type="text" name="Name" placeholder="Họ và tên" required>
+  <input type="tel" name="Phone" placeholder="Số điện thoại" required>
+  <textarea name="Message" placeholder="Lời nhắn"></textarea>
+  
+  <button type="submit">Đăng ký</button>
+</form>
+
+<script>
+  const form = document.getElementById('my-form');
+  // Dán link có dạng https://google.com vào dòng dưới
+  const scriptURL = 'DAN_LINK_WEB_APP_CO_DUOI_EXEC_VAO_DAY';
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert('Đăng ký thành công! Chúng tôi sẽ liên hệ sớm.');
+        form.reset();
+      })
+      .catch(error => alert('Có lỗi xảy ra, vui lòng thử lại!'));
+  });
+</script>
+
+<script>
+  const sheetName = 'Trang tính1';
+const scriptProp = PropertiesService.getScriptProperties();
+
+function initialSetup () {
+  // Đã điền sẵn ID file Google Sheets của bạn vào dòng dưới đây:
+  const activeSpreadsheet = SpreadsheetApp.openById('1HvAKr7ifcgx8G8dbbmFoJ3mZrj4u-mb7qRJF2Uegk_k');
+  scriptProp.setProperty('key', activeSpreadsheet.getId());
+}
+
+function doPost (e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+
+  try {
+    const doc = SpreadsheetApp.openById(scriptProp.getProperty('key'));
+    const sheet = doc.getSheetByName(sheetName);
+
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues();
+    const nextRow = sheet.getLastRow() + 1;
+
+    const newRow = headers.map(function(header) {
+      return header === 'Timestamp' ? new Date() : e.parameter[header];
+    });
+
+    sheet.getRange(nextRow, 1, 1, newRow.length).setValues([newRow]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'success', 'row': nextRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  catch (e) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'error', 'error': e }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  finally {
+    lock.releaseLock();
+  }
+}
+</script>
             </div>
             <div class="chanBaiViet">
                <div style="display: flex; justify-content: space-between;">
